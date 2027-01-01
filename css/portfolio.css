@@ -185,7 +185,7 @@ main > section:not(.portrait) h2, .footer-invite h2 {
 .footer-invite .btn { border-color:var(--mint) }
 .footer-base { padding-inline:0 }
 @media(min-width:851px) {
-    .portfolio-work-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .portfolio-work-grid { grid-template-columns:repeat(auto-fit,minmax(30%,1fr)) }
     .portfolio-work-card { min-height:clamp(320px,47svh,510px) }
     .portfolio-work-card h3 { font-size:clamp(1.65rem,2.8vw,3rem) }
     .portfolio-work-card p:last-of-type { font-size:1.1rem; margin-bottom:12px }
@@ -214,3 +214,5 @@ main > section:not(.portrait) h2, .footer-invite h2 {
     .portfolio-work-card p { font-size: .9rem; }
     .portfolio-work-card .btn { padding: 10px 16px; }
 }
+
+[hidden] { display: none !important; }

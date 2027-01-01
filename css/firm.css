@@ -111,9 +111,17 @@ h1, h2, h3 {
     --accent: var(--bg);
     border-radius: 6px;
 }
-.pillar-grid .card-head { flex-direction: column; }
+.pillar-grid .card-head { align-items: center; }
 .pillar-grid .card h3 { font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1; }
-.pillar-grid .card-icon { display: none; }
+.pillar-grid .card-icon {
+    width: clamp(38px, 3.6vw, 54px);
+    height: auto;
+    aspect-ratio: 1;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 50%;
+}
+.pillar-grid .card-icon svg { width: 58%; height: 58%; }
 .pillar-grid .soon-pill { color: inherit; background: #10121115; }
 .firm-section .card-grid .card-icon {
     color: var(--bg);
@@ -189,7 +197,6 @@ h1, h2, h3 {
 
 @media (max-width: 1099px) {
     .pillar-grid .card { padding-block: 16px; row-gap: 10px; }
-    .pillar-grid .card-head { flex-direction: row; align-items: center; }
     .pillar-grid .card h3 { font-size: 1.8rem; }
     .pillar-grid .card-head-copy { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 }

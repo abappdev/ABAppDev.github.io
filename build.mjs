@@ -31,7 +31,7 @@ ${content.trim()}
 const firm = read("html/firm.html").replace('id="pillarGrid">', () =>
     'id="pillarGrid">' + renderServicePillars(data("firm/pillars").pillars));
 publish("index.html", "ab appdevworks",
-    "ab appdevworks is a fully remote IT consulting firm in India building custom software for mobile, desktop and web.", firm);
+    "ab appdevworks is an IT consulting firm in Chopda building custom software for mobile, desktop and web.", firm);
 
 const profile = data("portfolio/profile");
 const portfolio = read("html/portfolio.html")

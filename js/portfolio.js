@@ -86,7 +86,7 @@ if (motion.matches && matchMedia("(hover: none)").matches) {
 }
 
 // Native snapping can return short gestures to their starting section.
-const stops = [masthead, ...document.querySelectorAll("main > section[id], footer")];
+const stops = [masthead, ...document.querySelectorAll("main > section[id]:not([hidden]), footer")];
 let targetY = null;
 let release;
 function finishStep() {
