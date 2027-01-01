@@ -108,7 +108,8 @@
 
     function initHeroTyping() {
         const target = document.getElementById("heroType");
-        if (!target) return;
+        const hero = document.getElementById("top");
+        if (!target || !hero) return;
 
         const firstPhrase = "<ab appdev>";
         const lastPhrase = "works>";
@@ -116,6 +117,7 @@
         const typeMs = 90;
         const backspaceMs = 70;
         const pauseMs = 420;
+        const fadeMs = 450;
         const cycleMs = 60000;
         let timer = 0;
 
@@ -127,6 +129,10 @@
 
         function setText(value) {
             target.textContent = value;
+        }
+
+        function setHeroChromeVisible(visible) {
+            hero.classList.toggle("is-typing", !visible);
         }
 
         async function typeText(value) {
@@ -143,12 +149,16 @@
 
         async function playCycle() {
             const started = Date.now();
+            setHeroChromeVisible(false);
+            await wait(fadeMs);
             setText("");
             await typeText(firstPhrase);
             await wait(pauseMs);
             await backspaceOnce();
             await wait(pauseMs);
             await typeText(lastPhrase);
+            setHeroChromeVisible(true);
+            await wait(fadeMs);
 
             const remaining = cycleMs - (Date.now() - started);
             timer = window.setTimeout(playCycle, Math.max(remaining, 0));
@@ -156,9 +166,11 @@
 
         if (prefersReducedMotion()) {
             setText(finalText);
+            setHeroChromeVisible(true);
             return;
         }
 
+        setHeroChromeVisible(false);
         playCycle();
     }
 

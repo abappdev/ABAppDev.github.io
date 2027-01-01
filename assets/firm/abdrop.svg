@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="abdropTitle">
     <title id="abdropTitle">ABDrop</title>
-    <path fill="#F15A22" d="M32 2c16.569 0 30 13.431 30 30v21c0 4.971-4.029 9-9 9H32c-16.569 0-30-13.431-30-30c0-16.569 13.431-30 30-30z"/>
+    <path fill="#F15A22" d="M32 2c16.569 0 30 13.431 30 30v24c0 3.314-2.686 6-6 6H32c-16.569 0-30-13.431-30-30c0-16.569 13.431-30 30-30z"/>
     <text x="32" y="41" text-anchor="middle" fill="#ffffff" font-family="Comfortaa, sans-serif" font-size="26" font-weight="700">ab</text>
 </svg>

@@ -49,13 +49,26 @@ a {
 .header-brand {
     display: inline-flex;
     align-items: center;
+    gap: 10px;
     text-decoration: none;
+    min-width: 0;
 }
 
 .ab-drop {
     width: 42px;
     height: 42px;
     display: block;
+    flex: 0 0 auto;
+}
+
+.header-brand-text {
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1;
+    color: #000000;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 
 .wrap {
@@ -182,6 +195,8 @@ a {
     margin: 0 0 8px;
     color: var(--muted);
     font-size: 1.05rem;
+    opacity: 1;
+    transition: opacity 0.45s ease;
 }
 
 .hero-brand {
@@ -222,6 +237,8 @@ a {
     margin: 14px 0 0;
     color: var(--muted);
     text-align: right;
+    opacity: 1;
+    transition: opacity 0.45s ease;
 }
 
 .scroll-explore {
@@ -236,6 +253,29 @@ a {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
+    transition: opacity 0.45s ease;
+}
+
+.hero.is-typing .hero-welcome,
+.hero.is-typing .hero-tag,
+.hero.is-typing .scroll-explore,
+html.js-reveal .hero.is-visible.is-typing .scroll-explore {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-welcome,
+    .hero-tag,
+    .scroll-explore,
+    .hero.is-typing .hero-welcome,
+    .hero.is-typing .hero-tag,
+    .hero.is-typing .scroll-explore,
+    html.js-reveal .hero.is-visible.is-typing .scroll-explore {
+        opacity: 1;
+        pointer-events: auto;
+        transition: none;
+    }
 }
 
 .section {
