@@ -17,7 +17,7 @@ new ResizeObserver(measureHeader).observe(masthead);
 
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 const items = document.querySelectorAll(
-    ".portrait svg, .intro, .bio, h2, .statement, .portfolio-stats article, " +
+    ".portrait svg, .intro, .bio, h2, .statement, .about-description, .portfolio-stats article, " +
     ".portfolio-skill-row, .portfolio-work-card, .journey-list li, .footer-invite, .footer-mark, .footer-directory"
 );
 
@@ -100,7 +100,8 @@ document.addEventListener("click", finishStep);
 function nextStop(direction) {
     const y = targetY ?? window.scrollY;
     const tops = stops.map(el => el.getBoundingClientRect().top + window.scrollY);
-    const current = tops.findLastIndex(top => top <= y + 2);
+    let current = tops.length - 1;
+    while (current > 0 && tops[current] > y + 2) current--;
     const bottom = tops[current + 1] ?? document.documentElement.scrollHeight;
     // Leave room to read any content that extends beyond one screen.
     if (direction > 0 && bottom > y + innerHeight + 2) return null;
@@ -134,27 +135,3 @@ window.addEventListener("wheel", event => {
     event.preventDefault();
     if (!momentum) stepTo(next);
 }, { passive: false });
-
-let startTouch;
-let swipeTarget;
-window.addEventListener("touchstart", event => {
-    startTouch = event.touches.length === 1 ? event.touches[0] : null;
-    swipeTarget = undefined;
-}, { passive: true });
-window.addEventListener("touchmove", event => {
-    if (!startTouch || !event.cancelable) return;
-    const touch = event.touches[0];
-    const dy = startTouch.clientY - touch.clientY;
-    if (swipeTarget === undefined) {
-        if (Math.abs(dy) <= Math.abs(startTouch.clientX - touch.clientX)) return;
-        swipeTarget = nextStop(Math.sign(dy));
-    }
-    if (swipeTarget != null) event.preventDefault();
-}, { passive: false });
-window.addEventListener("touchend", event => {
-    if (startTouch && swipeTarget != null &&
-        Math.abs(startTouch.clientY - event.changedTouches[0].clientY) >= 32) {
-        stepTo(swipeTarget);
-    }
-    startTouch = null;
-}, { passive: true });

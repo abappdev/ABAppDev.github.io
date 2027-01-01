@@ -5,15 +5,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const data = path => JSON.parse(read("assets/" + path + ".json"));
 
-function versioned(file) {
+function versioned(file, base = "./") {
     const version = createHash("sha256").update(read(file)).digest("hex").slice(0, 12);
-    return "./" + file + "?v=" + version;
+    return base + file + "?v=" + version;
 }
 
 function publish(path, title, description, body, base = "./") {
     const firmPage = path === "index.html";
-    const styles = firmPage ? ["css/theme.css", "css/firm.css"].map(versioned) : [base + "css/portfolio.css"];
-    const script = firmPage ? versioned("js/script.js") : base + "js/portfolio.js";
+    const styles = firmPage ? [versioned("css/theme.css"), versioned("css/firm.css")] : [versioned("css/portfolio.css", base)];
+    const script = firmPage ? versioned("js/script.js") : versioned("js/portfolio.js", base);
     const content = body.replaceAll('href="/portfolio"', 'href="#top"')
         .replaceAll('href="/"', 'href="' + base + 'index.html"')
         .replaceAll('src="/assets/', 'src="' + base + 'assets/');
@@ -31,6 +31,7 @@ function publish(path, title, description, body, base = "./") {
 <div id="app">
 ${content.trim()}
 </div>
+<script src="${versioned("js/swipe.js", base)}"></script>
 <script src="${script}"></script>
 </body>
 </html>
@@ -43,10 +44,12 @@ publish("index.html", "ab appdevworks",
     "ab appdevworks is an IT consulting firm in Chopda building custom software for mobile, desktop and web.", firm);
 
 const profile = data("portfolio/profile");
+const journey = data("portfolio/journey").reverse();
 const portfolio = read("html/portfolio.html")
     .replace(/id="portfolioName">[^<]*/, () => 'id="portfolioName">' + escapeHtml(profile.name))
     .replace('id="portfolioWork">', () => 'id="portfolioWork">' + renderPortfolioWork(data("portfolio/projects")))
-    .replace('id="portfolioJourney">', () => 'id="portfolioJourney">' + renderPortfolioJourney(data("portfolio/journey")));
+    .replace(/data-journey="(education|experience)"[^>]*>/g, (tag, kind) =>
+        tag + renderPortfolioJourney(journey.filter(item => item.kind === kind)));
 for (const path of ["portfolio.html", "portfolio/index.html"]) {
     publish(path, profile.name + " | Android, iOS & macOS Developer",
         "Portfolio of Abhishek Bhalerao, software developer for Android, iOS, and macOS.",

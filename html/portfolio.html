@@ -23,7 +23,7 @@
         </svg>
         <img src="/assets/portfolio/profilepic.png" alt="Abhishek Bhalerao" width="480" height="480">
         <div class="intro">
-            <p>Hi, I’m Abhishek. I’ve spent 5+ years building apps for Android, iOS and macOS.</p>
+            <p>Hi, I’m Abhishek Bhalerao. I’ve spent 5+ years building apps for Android, iOS and macOS.</p>
             <a class="btn primary" href="mailto:ab.appdev.ai@gmail.com">Email me ↗</a>
             <a class="btn" href="#work" hidden>View work ↓</a>
         </div>
@@ -36,20 +36,17 @@
     </section>
     <section id="about">
         <h2>About me</h2>
-        <p class="statement">I build mobile and desktop software with Kotlin and Swift. I design interfaces, connect apps to Firebase and APIs, and test for performance and reliability before release.</p>
+        <div class="about-layout">
+            <p class="statement">I build mobile and desktop apps with <strong>Kotlin</strong> and <strong>Swift</strong>.</p>
+            <div class="about-description">
+                <p>I design interfaces for Android, iOS and macOS and connect them to Firebase and APIs.</p>
+                <p>Before each release, I test how the app performs and check that it works reliably.</p>
+            </div>
+        </div>
         <div class="portfolio-stats">
-                    <article class="card">
-                        <h3>5+</h3>
-                        <p>Years of experience</p>
-                    </article>
-                    <article class="card">
-                        <h3>10+</h3>
-                        <p>Apps and projects</p>
-                    </article>
-                    <article class="card">
-                        <h3>3</h3>
-                        <p>Platforms</p>
-                    </article>
+            <article class="card"><h3>5+</h3><p>Years of experience</p></article>
+            <article class="card"><h3>10+</h3><p>Apps and projects</p></article>
+            <article class="card"><h3>3</h3><p>Platforms</p></article>
         </div>
     </section>
 
@@ -70,10 +67,13 @@
     </section>
 
     <section class="section" id="journey">
-        <div class="wrap">
-            <h2>My journey</h2>
-            <h2>Education and professional path</h2>
-            <ol class="journey-list" id="portfolioJourney"></ol>
+        <div>
+            <h2 id="education">Education</h2>
+            <ol class="journey-list" data-journey="education" aria-labelledby="education"></ol>
+        </div>
+        <div>
+            <h2 id="experience">Experience</h2>
+            <ol class="journey-list" data-journey="experience" aria-labelledby="experience"></ol>
         </div>
     </section>
 </main>

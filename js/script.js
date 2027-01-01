@@ -43,8 +43,8 @@
             hero.classList.remove("introducing");
         }
 
-        // A navigation or resize should never leave the header waiting for the intro.
-        for (const event of ["scroll", "resize", "keydown", "pointerdown"]) {
+        // A navigation or orientation change should never leave the header waiting for the intro.
+        for (const event of ["scroll", "orientationchange", "keydown", "pointerdown"]) {
             window.addEventListener(event, finish, { signal: controller.signal, passive: true });
         }
         try {
@@ -227,12 +227,13 @@
                     entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             revealSection(entry.target);
+                        } else if (!entry.target.classList.contains("hero")) {
+                            entry.target.classList.remove("is-visible");
                         }
                     });
                 },
                 {
-                    threshold: 0.18,
-                    rootMargin: "0px 0px -10% 0px"
+                    threshold: 0
                 }
             );
 
@@ -362,64 +363,5 @@
             },
             { passive: false }
         );
-
-        let touchStartY = 0;
-        let touchStartX = 0;
-
-        window.addEventListener(
-            "touchstart",
-            function (event) {
-                const touch = event.changedTouches[0];
-                if (!touch) return;
-                touchStartY = touch.clientY;
-                touchStartX = touch.clientX;
-            },
-            { passive: true }
-        );
-
-        window.addEventListener(
-            "touchmove",
-            function (event) {
-                if (overlayIsOpen() || needsNativeScroll()) return;
-                if (destination !== null) {
-                    event.preventDefault();
-                    return;
-                }
-
-                const touch = event.changedTouches[0];
-                if (!touch) return;
-
-                const deltaY = touchStartY - touch.clientY;
-                const deltaX = touchStartX - touch.clientX;
-                if (Math.abs(deltaX) > Math.abs(deltaY)) return;
-                if (Math.abs(deltaY) < 8) return;
-
-                const index = getActiveIndex();
-                const nextIndex = deltaY > 0 ? index + 1 : index - 1;
-                if (nextIndex < 0 || nextIndex >= sections.length) return;
-
-                event.preventDefault();
-            },
-            { passive: false }
-        );
-
-        window.addEventListener(
-            "touchend",
-            function (event) {
-                if (overlayIsOpen() || needsNativeScroll()) return;
-
-                const touch = event.changedTouches[0];
-                if (!touch) return;
-
-                const deltaY = touchStartY - touch.clientY;
-                const deltaX = touchStartX - touch.clientX;
-                if (Math.abs(deltaY) < 48) return;
-                if (Math.abs(deltaX) > Math.abs(deltaY)) return;
-
-                switchByDelta(deltaY);
-            },
-            { passive: true }
-        );
-
     }
 })();
