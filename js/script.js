@@ -6,6 +6,41 @@
     initNav();
     if (!isPortfolio) initHeroTyping();
     initSectionScroll();
+    initFooterMark();
+
+    function initFooterMark() {
+        const mark = document.querySelector(".footer-mark");
+        if (!mark) return;
+        const light = mark.querySelector("radialGradient");
+        let frame;
+
+        function place(x, y) {
+            light.setAttribute("cx", x);
+            light.setAttribute("cy", y);
+        }
+
+        mark.addEventListener("pointermove", function (event) {
+            cancelAnimationFrame(frame);
+            const bounds = mark.getBoundingClientRect();
+            place(1200 * (event.clientX - bounds.left) / bounds.width,
+                180 * (event.clientY - bounds.top) / bounds.height);
+        });
+
+        if (!prefersReducedMotion() && window.matchMedia("(hover: none)").matches) {
+            const observer = new IntersectionObserver(function (entries) {
+                if (!entries[0].isIntersecting) return;
+                observer.disconnect();
+                const start = performance.now();
+                function sweep(now) {
+                    const progress = Math.min(1, (now - start) / 1800);
+                    place(105 + 1010 * Math.sin(Math.PI * progress), 90);
+                    if (progress < 1) frame = requestAnimationFrame(sweep);
+                }
+                frame = requestAnimationFrame(sweep);
+            });
+            observer.observe(mark);
+        }
+    }
 
     function prefersReducedMotion() {
         return window.matchMedia("(prefers-reduced-motion: reduce)").matches;

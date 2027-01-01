@@ -995,8 +995,7 @@ h2 {
     max-width: 62ch;
 }
 
-.firm-section .card-grid .card,
-.firm-section .contact-card {
+.firm-section .card-grid .card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-content: start;
@@ -1006,7 +1005,7 @@ h2 {
     padding: 16px 0;
 }
 
-.firm-section :is(.card-grid, .contact-grid) .card-icon {
+.firm-section .card-grid .card-icon {
     grid-row: span 2;
     background: var(--surface);
     margin: 0;
@@ -1014,33 +1013,6 @@ h2 {
 
 .firm-section .card-grid h3 {
     margin: 0;
-}
-
-.firm-section .contact-grid {
-    grid-template-columns: 1fr;
-    row-gap: 0;
-}
-
-.firm-section .contact-card {
-    border-top: 1px solid var(--line);
-}
-
-.firm-section a.contact-card:is(:hover, :focus-visible) strong {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.firm-section .footer-inner {
-    font-size: 0.9rem;
-    padding-top: 24px;
-}
-
-@media (min-width: 641px) {
-    .firm-section .contact-grid,
-    .firm-section .footer-inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: var(--grid-gap);
-    }
 }
 
 @media (min-width: 960px) {
@@ -1060,7 +1032,7 @@ h2 {
         font-size: clamp(2.25rem, 3.4vw, 3.25rem);
     }
 
-    .firm-section :is(.project-card, .pillar-grid, .card-grid, .contact-grid, .about-copy) {
+    .firm-section :is(.project-card, .pillar-grid, .card-grid, .about-copy) {
         flex: 1;
     }
 
@@ -1118,25 +1090,18 @@ h2 {
         padding-inline: 28px;
     }
 
-    .firm-section .card-grid .card,
-    .firm-section .contact-card {
+    .firm-section .card-grid .card {
         align-content: center;
         gap: 12px 20px;
     }
 
-    .firm-section .card-grid h3,
-    .firm-section .contact-card strong {
+    .firm-section .card-grid h3 {
         font-size: clamp(1.25rem, 1.7vw, 1.625rem);
     }
 
     .firm-section .card-grid p {
         max-width: 42ch;
         font-size: 1.125rem;
-    }
-
-    .firm-section .footer-inner {
-        grid-template-columns: repeat(4, auto);
-        justify-content: space-between;
     }
 }
 
@@ -1153,5 +1118,121 @@ h2 {
 
     .pillar-list li + li {
         margin-top: 4px;
+    }
+}
+
+.firm-section.site-footer > .wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - var(--header-h));
+    padding: 0;
+}
+
+.footer-invite {
+    margin: auto;
+    text-align: center;
+    padding: clamp(28px, 5dvh, 68px) 0;
+}
+
+.footer-invite .btn {
+    margin-top: 24px;
+    padding: 12px 24px;
+    gap: 14px;
+    color: white;
+    background: var(--text);
+}
+
+.footer-invite .btn:hover {
+    background: #a5301a;
+    border-color: transparent;
+}
+
+.footer-base {
+    background: white;
+    box-shadow: 0 0 0 100vmax white;
+    clip-path: inset(0 -100vmax);
+    padding-block: clamp(16px, 3dvh, 40px) max(28px, 5dvh, env(safe-area-inset-bottom));
+}
+
+.footer-mark {
+    display: block;
+    width: 100%;
+    font: 700 152px var(--font-brand);
+    letter-spacing: -0.055em;
+    user-select: none;
+}
+
+.footer-directory {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    margin-top: clamp(24px, 4dvh, 56px);
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.footer-directory .brand-wordmark {
+    color: var(--text);
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+
+.footer-details p:not(.brand-wordmark) {
+    margin: 0;
+    line-height: 2.25;
+}
+
+.footer-social {
+    display: flex;
+    gap: clamp(16px, 4vw, 64px);
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-social svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.footer-social a:is(:hover, :focus-visible) {
+    color: #b33712;
+}
+
+@media (hover: hover) {
+    .footer-color {
+        opacity: 0;
+        transition: opacity 200ms ease;
+    }
+
+    .footer-mark:hover .footer-color {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 720px) {
+    .footer-directory {
+        grid-template-columns: 1fr;
+        text-align: center;
+        font-size: 0.875rem;
+    }
+
+    .footer-social {
+        justify-content: space-evenly;
+    }
+
+    .footer-social a {
+        flex-direction: column;
+        gap: 6px;
     }
 }

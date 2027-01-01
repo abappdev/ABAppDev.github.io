@@ -133,45 +133,62 @@
 
 <footer class="section firm-section site-footer" id="contact">
     <div class="wrap">
-        <div>
+        <div class="footer-invite">
             <h2>Tell us about your project</h2>
             <p class="lead">Share what you want to build. We typically respond within one business day.</p>
+            <a class="btn btn-pill" href="mailto:support@abappdev.in">support@abappdev.in <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="contact-grid">
-            <a class="contact-card" href="mailto:support@abappdev.in" aria-label="Email support@abappdev.in">
-                <span class="card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 7 9-7"></path></svg>
-                </span>
-                <span>Email</span>
-                <strong>support@abappdev.in</strong>
-            </a>
-            <div class="contact-card" aria-label="Location: Chopda, Maharashtra, India">
-                <span class="card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-                </span>
-                <span>Location</span>
-                <strong>Chopda, Maharashtra, India</strong>
+        <div class="footer-base">
+            <svg class="footer-mark" viewBox="0 0 1200 180" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="footerColors" x2="0" y2="1">
+                        <stop stop-color="#ff982f"/>
+                        <stop offset=".38" stop-color="#f15a22"/>
+                        <stop offset=".7" stop-color="#e03378"/>
+                        <stop offset="1" stop-color="#8055e9"/>
+                    </linearGradient>
+                    <radialGradient id="footerLight" gradientUnits="userSpaceOnUse" cx="105" cy="90" r="240">
+                        <stop offset=".25" stop-color="white"/>
+                        <stop offset="1" stop-color="white" stop-opacity="0"/>
+                    </radialGradient>
+                    <mask id="footerSpot">
+                        <rect width="1200" height="180" fill="url(#footerLight)"/>
+                    </mask>
+                    <text id="footerTitle" x="4" y="130" textLength="1192" lengthAdjust="spacingAndGlyphs">ab appdevworks</text>
+                </defs>
+                <use href="#footerTitle" fill="#e8e7e6"/>
+                <use class="footer-color" href="#footerTitle" fill="url(#footerColors)" mask="url(#footerSpot)"/>
+            </svg>
+            <div class="footer-directory">
+                <div class="footer-details">
+                    <p class="brand-wordmark">ab appdevworks</p>
+                    <p>Chopda, Maharashtra, India</p>
+                    <p>&copy; <span id="footerYear">2027</span> ab appdevworks</p>
+                </div>
+                <nav class="footer-social" aria-label="Social media">
+                    <a href="https://www.linkedin.com/in/abappdev" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect width="22" height="22" x="1" y="1" rx="3"/>
+                            <circle cx="6.5" cy="6.5" r="1.7" fill="white"/>
+                            <path fill="white" d="M5 10h3v9H5zm5 0h3v1.2c2-2.7 6-1.8 6 2.5V19h-3v-5c0-2.4-3-2.4-3 0v5h-3z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://x.com/abappdev" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 2h6.4L22 22h-6.4L2 2Zm3.4 1.8L16.6 20.2h2L7.4 3.8z" fill-rule="evenodd"/>
+                            <path d="M3 22 10.5 13M13.5 11 21 2" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        Twitter
+                    </a>
+                    <a href="https://github.com/abappdev" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.1v2.9c0 .3.2.6.8.5A11 11 0 0 0 12 1Z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </nav>
             </div>
-            <a class="contact-card" href="https://www.linkedin.com/in/abappdev" target="_blank" rel="noopener" aria-label="LinkedIn abappdev">
-                <span class="card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 11v6"></path><path d="M8 8v.01"></path><path d="M12 17v-6"></path><path d="M16 17v-3a2 2 0 0 0-4 0"></path></svg>
-                </span>
-                <span>LinkedIn</span>
-                <strong>abappdev</strong>
-            </a>
-            <a class="contact-card" href="https://github.com/abappdev" target="_blank" rel="noopener" aria-label="GitHub abappdev">
-                <span class="card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2"></path><path d="M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.6 4.6 0 0 0 18.5 6 4.3 4.3 0 0 0 18.4 3S17.3 2.7 15 4.3a13 13 0 0 0-6 0C6.7 2.7 5.6 3 5.6 3A4.3 4.3 0 0 0 5.5 6 4.6 4.6 0 0 0 4.3 9.2c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.5V21"></path></svg>
-                </span>
-                <span>GitHub</span>
-                <strong>abappdev</strong>
-            </a>
-        </div>
-        <div class="footer-inner">
-            <p class="brand-wordmark">ab appdevworks</p>
-            <p>APPS · WEB · LABS · AI</p>
-            <p>Chopda, Maharashtra, India</p>
-            <p>&copy; <span id="footerYear">2027</span> ab appdevworks</p>
         </div>
     </div>
 </footer>
