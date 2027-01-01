@@ -91,15 +91,258 @@
             })
             .catch(function () {});
 
+        initSectionScroll();
+
         if (window.location.hash) {
             const target = document.querySelector(window.location.hash);
             if (target) {
-                target.scrollIntoView();
+                scrollToSection(target);
             }
         }
     }
 
+    function prefersReducedMotion() {
+        return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function scrollToSection(target) {
+        if (!target) return;
+        target.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "start"
+        });
+    }
+
+    function initSectionScroll() {
+        const reduced = prefersReducedMotion();
+        const sections = Array.prototype.slice.call(
+            document.querySelectorAll(".hero, .section, .page")
+        );
+        const navLinks = Array.prototype.slice.call(
+            document.querySelectorAll('.site-nav a[href^="#"]')
+        );
+
+        if (!sections.length) return;
+
+        if (!reduced) {
+            document.documentElement.classList.add("js-reveal");
+        }
+
+        function setActiveSection(section) {
+            sections.forEach(function (item) {
+                item.classList.toggle("is-active", item === section);
+            });
+
+            const id = section && section.id ? "#" + section.id : "";
+            navLinks.forEach(function (link) {
+                const href = link.getAttribute("href");
+                const match =
+                    href === id ||
+                    (id === "#top" && (href === "#top" || href === "/")) ||
+                    (id === "#contact" && href === "#contact");
+                link.classList.toggle("is-active", match);
+            });
+        }
+
+        function revealSection(section) {
+            section.classList.add("is-visible");
+        }
+
+        if (reduced) {
+            sections.forEach(revealSection);
+        } else {
+            const revealObserver = new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            revealSection(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.18,
+                    rootMargin: "0px 0px -10% 0px"
+                }
+            );
+
+            sections.forEach(function (section) {
+                revealObserver.observe(section);
+            });
+        }
+
+        const activeObserver = new IntersectionObserver(
+            function (entries) {
+                const visible = entries
+                    .filter(function (entry) {
+                        return entry.isIntersecting;
+                    })
+                    .sort(function (a, b) {
+                        return b.intersectionRatio - a.intersectionRatio;
+                    });
+
+                if (visible[0]) {
+                    setActiveSection(visible[0].target);
+                }
+            },
+            {
+                threshold: [0.25, 0.45, 0.65],
+                rootMargin: "-" + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 84) + "px 0px -35% 0px"
+            }
+        );
+
+        sections.forEach(function (section) {
+            activeObserver.observe(section);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                const href = link.getAttribute("href");
+                if (!href || href === "#") return;
+                const target = document.querySelector(href);
+                if (!target) return;
+                event.preventDefault();
+                goToSection(sections.indexOf(target));
+            });
+        });
+
+        function headerOffset() {
+            return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 84;
+        }
+
+        function getActiveIndex() {
+            const marker = window.scrollY + headerOffset() + 12;
+            let index = 0;
+            sections.forEach(function (section, i) {
+                if (section.offsetTop <= marker) {
+                    index = i;
+                }
+            });
+            return index;
+        }
+
+        let locked = false;
+        const lockMs = reduced ? 80 : 760;
+
+        function goToSection(index) {
+            const section = sections[index];
+            if (!section) return;
+
+            locked = true;
+            revealSection(section);
+            setActiveSection(section);
+            scrollToSection(section);
+
+            if (section.id && history.replaceState) {
+                history.replaceState(null, "", "#" + section.id);
+            }
+
+            window.setTimeout(function () {
+                locked = false;
+            }, lockMs);
+        }
+
+        function menuIsOpen() {
+            const nav = document.getElementById("siteNav");
+            return !!(nav && nav.classList.contains("is-open"));
+        }
+
+        function switchByDelta(deltaY) {
+            const index = getActiveIndex();
+            const nextIndex = deltaY > 0 ? index + 1 : index - 1;
+            if (nextIndex < 0 || nextIndex >= sections.length) {
+                return false;
+            }
+
+            if (!locked) {
+                goToSection(nextIndex);
+            }
+            return true;
+        }
+
+        window.addEventListener(
+            "wheel",
+            function (event) {
+                if (menuIsOpen()) return;
+                if (Math.abs(event.deltaY) < 8) return;
+                if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+                if (locked) {
+                    event.preventDefault();
+                    return;
+                }
+
+                if (switchByDelta(event.deltaY)) {
+                    event.preventDefault();
+                }
+            },
+            { passive: false }
+        );
+
+        let touchStartY = 0;
+        let touchStartX = 0;
+
+        window.addEventListener(
+            "touchstart",
+            function (event) {
+                const touch = event.changedTouches[0];
+                if (!touch) return;
+                touchStartY = touch.clientY;
+                touchStartX = touch.clientX;
+            },
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "touchmove",
+            function (event) {
+                if (menuIsOpen()) return;
+                if (locked) {
+                    event.preventDefault();
+                    return;
+                }
+
+                const touch = event.changedTouches[0];
+                if (!touch) return;
+
+                const deltaY = touchStartY - touch.clientY;
+                const deltaX = touchStartX - touch.clientX;
+                if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+                if (Math.abs(deltaY) < 8) return;
+
+                const index = getActiveIndex();
+                const nextIndex = deltaY > 0 ? index + 1 : index - 1;
+                if (nextIndex < 0 || nextIndex >= sections.length) return;
+
+                event.preventDefault();
+            },
+            { passive: false }
+        );
+
+        window.addEventListener(
+            "touchend",
+            function (event) {
+                if (menuIsOpen() || locked) return;
+
+                const touch = event.changedTouches[0];
+                if (!touch) return;
+
+                const deltaY = touchStartY - touch.clientY;
+                const deltaX = touchStartX - touch.clientX;
+                if (Math.abs(deltaY) < 48) return;
+                if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+
+                switchByDelta(deltaY);
+            },
+            { passive: true }
+        );
+
+        revealSection(sections[0]);
+        setActiveSection(sections[0]);
+    }
+
     function initPortfolioPage() {
+        initSectionScroll();
+
         fetch("/assets/portfolio/profile.json")
             .then(function (response) {
                 if (!response.ok) {
