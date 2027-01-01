@@ -7,7 +7,7 @@
     <title>ab appdevworks</title>
     <meta name="description" content="ab appdevworks is an IT consulting firm in Chopda building custom software for mobile, desktop and web.">
     <link rel="stylesheet" href="./css/theme.css?v=497608988b29">
-    <link rel="stylesheet" href="./css/firm.css?v=41617615d75f">
+    <link rel="stylesheet" href="./css/firm.css?v=2ab8977e0881">
 </head>
 <body>
 <div id="app">
@@ -115,22 +115,42 @@
     <section class="section firm-section" id="projects">
         <div class="wrap">
             <h2>Selected work</h2>
-            <article class="project-card">
-                <div>
-                    <p class="project-meta">Android · Published by ab appdevworks</p>
-                    <h3>Opacity Social</h3>
-                    <p>Project management and team collaboration for small teams, with projects, chats, invites, and Kanban boards.</p>
+            <div class="work-carousel" id="workCarousel">
+                <div class="work-details" id="workDetails">
+                    <article class="work-slide is-active" id="slide-malhar" aria-labelledby="title-malhar">
+                        <p class="project-meta">Web · malharfinco.in</p>
+                        <h3 id="title-malhar">Malhar Finco Solutions</h3>
+                        <p>Loan consultancy site for comparing options, checking eligibility and documents, and sending a loan enquiry.</p>
+                    </article>
+                    <article class="work-slide" id="slide-devsitch" aria-labelledby="title-devsitch" hidden>
+                        <p class="project-meta">Web · DevsItch virtual company</p>
+                        <h3 id="title-devsitch">DevsItch</h3>
+                        <p>AB AppDevWorks on DevsItch, where developers learn by working through project briefs, tasks, review, QA, and release.</p>
+                    </article>
+                    <article class="work-slide" id="slide-opacity" aria-labelledby="title-opacity" hidden>
+                        <p class="project-meta">Android · Published by ab appdevworks</p>
+                        <h3 id="title-opacity">Opacity Social</h3>
+                        <p>Project management and team collaboration for small teams, with projects, chats, invites, and Kanban boards.</p>
+                    </article>
                 </div>
-                <div class="project-art" aria-hidden="true">
-                    <div class="board">
-                        <strong>Opacity Social</strong>
-                        <span>To do</span><span>In progress</span><span>Done</span>
-                        <i>Plan release</i><i>Design screens</i><i>Set up team</i>
-                        <i>Review feedback</i><i>Build app</i>
+                <div class="work-stage" id="workStage">
+                    <div class="ipad-mini">
+                        <span class="ipad-camera" aria-hidden="true"></span>
+                        <div class="ipad-viewport" id="workScreen">
+                            <img class="work-visual is-active" data-work="malhar" src="./assets/firm/malharfinco-ipad.jpg" alt="Malhar Finco Solutions website on iPad mini" width="1133" height="744" draggable="false">
+                            <img class="work-visual" data-work="devsitch" src="./assets/firm/devsitch-ipad.jpg" alt="DevsItch website on iPad mini" width="1133" height="744" draggable="false" hidden>
+                            <div class="work-visual ipad-screen project-art" data-work="opacity" hidden>
+                                <div class="board" aria-hidden="true">
+                                    <strong>Opacity Social</strong>
+                                    <span>To do</span><span>In progress</span><span>Done</span>
+                                    <i>Plan release</i><i>Design screens</i><i>Set up team</i>
+                                    <i>Review feedback</i><i>Build app</i>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <a class="btn btn-pill" href="https://play.google.com/store/apps/details?id=com.opacity.india&hl=en" target="_blank" rel="noopener">View on Play Store</a>
-            </article>
+            </div>
         </div>
     </section>
 
@@ -242,6 +262,6 @@
 </dialog>
 </div>
 <script src="./js/swipe.js?v=ff5cc8c04d9b"></script>
-<script src="./js/script.js?v=f4bdefe04e23"></script>
+<script src="./js/script.js?v=94c048a553b4"></script>
 </body>
 </html>

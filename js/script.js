@@ -25,6 +25,7 @@
     initNav();
     initSectionScroll();
     initFooterMark();
+    initWorkCarousel();
     playBrandIntro();
 
     async function playBrandIntro() {
@@ -132,6 +133,89 @@
 
     function prefersReducedMotion() {
         return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function initWorkCarousel() {
+        const carousel = document.getElementById("workCarousel");
+        if (!carousel) return;
+
+        const slides = [...carousel.querySelectorAll(".work-slide")];
+        const visuals = [...carousel.querySelectorAll(".work-visual")];
+        const screen = document.getElementById("workScreen");
+        const details = document.getElementById("workDetails");
+        const reduced = prefersReducedMotion();
+        const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+        let index = 0;
+        let timer;
+        let pointer;
+
+        function show(next) {
+            index = (next + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                const active = i === index;
+                slide.classList.toggle("is-active", active);
+                slide.hidden = !active;
+            });
+            visuals.forEach((visual, i) => {
+                const active = i === index;
+                visual.classList.toggle("is-active", active);
+                visual.hidden = !active;
+                visual.setAttribute("aria-hidden", active ? "false" : "true");
+            });
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function play() {
+            if (reduced || timer) return;
+            if (fineHover.matches && carousel.matches(":hover")) return;
+            if (carousel.contains(document.activeElement)) return;
+            timer = setInterval(() => show(index + 1), 5200);
+        }
+
+        function bindSwipe(target) {
+            if (!target) return;
+            target.addEventListener("dragstart", event => event.preventDefault());
+            target.addEventListener("pointerdown", event => {
+                if (event.pointerType === "mouse" && event.button !== 0) return;
+                pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+                target.setPointerCapture(event.pointerId);
+                stop();
+            });
+            target.addEventListener("pointerup", event => {
+                if (!pointer || pointer.id !== event.pointerId) return;
+                const dx = event.clientX - pointer.x;
+                const dy = event.clientY - pointer.y;
+                pointer = null;
+                if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) {
+                    show(index + (dx < 0 ? 1 : -1));
+                }
+                play();
+            });
+            target.addEventListener("pointercancel", () => {
+                pointer = null;
+                play();
+            });
+        }
+
+        bindSwipe(screen);
+        bindSwipe(details);
+
+        carousel.addEventListener("mouseenter", stop);
+        carousel.addEventListener("mouseleave", play);
+        carousel.addEventListener("focusin", stop);
+        carousel.addEventListener("focusout", event => {
+            if (!carousel.contains(event.relatedTarget)) play();
+        });
+
+        const watch = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) play();
+            else stop();
+        }, { threshold: 0.35 });
+        watch.observe(carousel);
     }
 
     function initNav() {
