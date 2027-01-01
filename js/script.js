@@ -10,7 +10,9 @@
         path.endsWith("/portfolio/index.html");
 
     const page = isPortfolio ? "/html/portfolio.html" : "/html/firm.html";
-    const title = isPortfolio ? "Abhishek Bhalerao" : "ab appdevworks";
+    const title = isPortfolio
+        ? "Abhishek Bhalerao | Android, iOS & macOS Developer"
+        : "ab appdevworks";
 
     document.title = title;
 
@@ -39,45 +41,7 @@
             year.textContent = String(new Date().getFullYear());
         }
 
-        const toggle = document.getElementById("navToggle");
-        const nav = document.getElementById("siteNav");
-        if (toggle && nav) {
-            function setMenuOpen(open) {
-                nav.classList.toggle("is-open", open);
-                toggle.classList.toggle("is-open", open);
-                toggle.setAttribute("aria-expanded", open ? "true" : "false");
-                toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-            }
-
-            toggle.addEventListener("click", function (event) {
-                event.stopPropagation();
-                setMenuOpen(!nav.classList.contains("is-open"));
-            });
-
-            nav.querySelectorAll("a").forEach(function (link) {
-                link.addEventListener("click", function () {
-                    setMenuOpen(false);
-                });
-            });
-
-            document.addEventListener("click", function (event) {
-                if (!nav.classList.contains("is-open")) return;
-                if (nav.contains(event.target) || toggle.contains(event.target)) return;
-                setMenuOpen(false);
-            });
-
-            document.addEventListener("keydown", function (event) {
-                if (event.key === "Escape") {
-                    setMenuOpen(false);
-                }
-            });
-
-            window.addEventListener("resize", function () {
-                if (window.innerWidth > 900) {
-                    setMenuOpen(false);
-                }
-            });
-        }
+        initNav();
 
         fetch("/assets/firm/pillars.json")
             .then(function (response) {
@@ -104,6 +68,56 @@
 
     function prefersReducedMotion() {
         return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function initNav() {
+        const toggle = document.getElementById("navToggle");
+        const nav = document.getElementById("siteNav");
+        if (!toggle || !nav) return;
+
+        function setMenuOpen(open) {
+            nav.classList.toggle("is-open", open);
+            toggle.classList.toggle("is-open", open);
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+
+        toggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+            setMenuOpen(!nav.classList.contains("is-open"));
+        });
+
+        nav.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                setMenuOpen(false);
+            });
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!nav.classList.contains("is-open")) return;
+            if (nav.contains(event.target) || toggle.contains(event.target)) return;
+            setMenuOpen(false);
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+            }
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 900) {
+                setMenuOpen(false);
+            }
+        });
+    }
+
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
     }
 
     function initHeroTyping() {
@@ -441,6 +455,12 @@
     }
 
     function initPortfolioPage() {
+        const year = document.getElementById("footerYear");
+        if (year) {
+            year.textContent = String(new Date().getFullYear());
+        }
+
+        initNav();
         initSectionScroll();
 
         fetch("/assets/portfolio/profile.json")
@@ -457,6 +477,123 @@
                 }
             })
             .catch(function () {});
+
+        fetch("/assets/portfolio/projects.json")
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error("Failed to load projects");
+                }
+                return response.json();
+            })
+            .then(function (projects) {
+                renderPortfolioWork(projects);
+            })
+            .catch(function () {});
+
+        fetch("/assets/portfolio/journey.json")
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error("Failed to load journey");
+                }
+                return response.json();
+            })
+            .then(function (journey) {
+                renderPortfolioJourney(journey);
+            })
+            .catch(function () {});
+
+        if (window.location.hash) {
+            const hashTarget = document.querySelector(window.location.hash);
+            if (hashTarget) {
+                scrollToSection(hashTarget);
+            }
+        }
+    }
+
+    function renderPortfolioWork(projects) {
+        const root = document.getElementById("portfolioWork");
+        if (!root) return;
+
+        const items = []
+            .concat((projects.android || []).map(function (item) {
+                return {
+                    title: item.title,
+                    summary: item.summary,
+                    meta: "Android",
+                    url: item.url || "",
+                    action: item.url ? "View on Play Store" : ""
+                };
+            }))
+            .concat((projects.apple || []).map(function (item) {
+                return {
+                    title: item.title,
+                    summary: item.summary,
+                    meta: "macOS",
+                    url: item.url || "",
+                    action: item.url ? "View project" : ""
+                };
+            }))
+            .concat((projects.web || []).map(function (item) {
+                return {
+                    title: item.title,
+                    summary: item.summary,
+                    meta: "Web",
+                    url: item.url || "",
+                    action: item.url ? "Open playlist" : ""
+                };
+            }));
+
+        root.innerHTML = items
+            .map(function (item) {
+                const action = item.url
+                    ? '<a class="btn btn-pill" href="' +
+                      escapeHtml(item.url) +
+                      '" target="_blank" rel="noopener">' +
+                      escapeHtml(item.action) +
+                      "</a>"
+                    : "";
+
+                return (
+                    '<article class="card portfolio-work-card">' +
+                    '<p class="project-meta">' +
+                    escapeHtml(item.meta) +
+                    "</p>" +
+                    "<h3>" +
+                    escapeHtml(item.title) +
+                    "</h3>" +
+                    "<p>" +
+                    escapeHtml(item.summary) +
+                    "</p>" +
+                    action +
+                    "</article>"
+                );
+            })
+            .join("");
+    }
+
+    function renderPortfolioJourney(journey) {
+        const root = document.getElementById("portfolioJourney");
+        if (!root) return;
+
+        root.innerHTML = (journey || [])
+            .map(function (item) {
+                return (
+                    "<li>" +
+                    '<span class="journey-year">' +
+                    escapeHtml(item.year || "") +
+                    "</span>" +
+                    "<div>" +
+                    "<h3>" +
+                    escapeHtml(item.title || "") +
+                    "</h3>" +
+                    "<p>" +
+                    escapeHtml(item.place || "") +
+                    "</p>" +
+                    "</div>" +
+                    "</li>"
+                );
+            })
+            .join("");
     }
 
     function pillarIcon(id) {

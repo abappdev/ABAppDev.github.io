@@ -11,5 +11,12 @@
       "title": "CodeMaster",
       "summary": "Native macOS code editor with syntax highlighting, Git integration, and project management"
     }
+  ],
+  "web": [
+    {
+      "title": "गोलावाला",
+      "summary": "A minimalist YouTube playlist radio",
+      "url": "https://music.youtube.com/playlist?list=PLUGKQJQR9WdU"
+    }
   ]
 }
