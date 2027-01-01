@@ -1,0 +1,14 @@
+{
+  "name": "Abhishek Bhalerao",
+  "role": "Software Developer",
+  "location": "India",
+  "email": "ab.appdev.ai@gmail.com",
+  "ownerOf": "ab appdevworks",
+  "platforms": ["Android", "iOS", "macOS"],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/abappdev",
+    "github": "https://github.com/abappdev",
+    "x": "https://x.com/abappdev",
+    "instagram": "https://www.instagram.com/abhishekbhalerao04"
+  }
+}

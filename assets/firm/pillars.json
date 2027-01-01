@@ -1,0 +1,56 @@
+{
+  "pillars": [
+    {
+      "id": "apps",
+      "name": "APPS",
+      "title": "Application Development",
+      "url": "https://apps.abappdev.in",
+      "status": "available",
+      "items": [
+        "Android and iOS",
+        "Windows, macOS and Linux",
+        "Enterprise applications",
+        "Custom software solutions"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "WEB",
+      "title": "Web & Cloud Solutions",
+      "url": "https://web.abappdev.in",
+      "status": "available",
+      "items": [
+        "Websites and web applications",
+        "E-commerce platforms",
+        "Domain and hosting",
+        "Web maintenance"
+      ]
+    },
+    {
+      "id": "labs",
+      "name": "LABS",
+      "title": "Research & Innovation",
+      "url": "https://labs.abappdev.in",
+      "status": "coming-soon",
+      "items": [
+        "Proprietary products",
+        "IoT solutions",
+        "Experimental technologies",
+        "SaaS product development"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "title": "Artificial Intelligence",
+      "url": "https://ai.abappdev.in",
+      "status": "coming-soon",
+      "items": [
+        "Custom AI solutions",
+        "Intelligent automation",
+        "AI model integration",
+        "Local and private AI"
+      ]
+    }
+  ]
+}
