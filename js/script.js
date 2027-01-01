@@ -248,25 +248,26 @@
             return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 84;
         }
 
-        function getActiveIndex() {
-            const marker = window.scrollY + headerOffset() + 12;
-            let index = 0;
-            sections.forEach(function (section, i) {
-                if (section.offsetTop <= marker) {
-                    index = i;
-                }
-            });
-            return index;
-        }
+        let destination = null;
+        let direction = 0;
+        let unlockTimer;
 
-        let locked = false;
-        const lockMs = reduced ? 80 : 760;
+        function getActiveIndex() {
+            if (destination !== null) return destination;
+            const top = window.scrollY + headerOffset();
+            return sections.reduce(function (nearest, section, index) {
+                return Math.abs(section.offsetTop - top) < Math.abs(sections[nearest].offsetTop - top)
+                    ? index : nearest;
+            }, 0);
+        }
 
         function goToSection(index) {
             const section = sections[index];
             if (!section) return;
 
-            locked = true;
+            direction = Math.sign(index - getActiveIndex());
+            destination = index;
+            window.clearTimeout(unlockTimer);
             revealSection(section);
             setActiveSection(section);
             scrollToSection(section);
@@ -275,16 +276,13 @@
                 history.replaceState(null, "", "#" + section.id);
             }
 
-            window.setTimeout(function () {
-                locked = false;
-            }, lockMs);
+            unlockTimer = window.setTimeout(function () {
+                destination = null;
+            }, reduced ? 80 : 760);
         }
 
         revealSection(sections[0]);
         setActiveSection(sections[0]);
-
-        // The firm page flows continuously below the hero.
-        if (!isPortfolio) return;
 
         function menuIsOpen() {
             const nav = document.getElementById("siteNav");
@@ -300,32 +298,34 @@
         }
 
         function switchByDelta(deltaY) {
-            const index = getActiveIndex();
-            const nextIndex = deltaY > 0 ? index + 1 : index - 1;
-            if (nextIndex < 0 || nextIndex >= sections.length) {
-                return false;
-            }
-
-            if (!locked) {
-                goToSection(nextIndex);
-            }
-            return true;
+            const step = Math.sign(deltaY);
+            // Ignore momentum, but let a reversal return to the section we left.
+            if (destination !== null && step === direction) return;
+            goToSection(getActiveIndex() + step);
         }
+
+        let wheelDelta = 0;
+        let lastWheelTime = -Infinity;
+        let wheelHandled = false;
 
         window.addEventListener(
             "wheel",
             function (event) {
-                if (menuIsOpen() || needsNativeScroll()) return;
-                if (Math.abs(event.deltaY) < 8) return;
-                if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+                if (event.ctrlKey || menuIsOpen() || needsNativeScroll()) return;
+                if (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
 
-                if (locked) {
-                    event.preventDefault();
-                    return;
+                // Even tiny native trackpad deltas can cancel a smooth scroll.
+                event.preventDefault();
+                const delta = event.deltaY * (event.deltaMode === 0 ? 1 : 16);
+                if (event.timeStamp - lastWheelTime > 140 || delta * wheelDelta < 0) {
+                    wheelDelta = 0;
+                    wheelHandled = false;
                 }
-
-                if (switchByDelta(event.deltaY)) {
-                    event.preventDefault();
+                lastWheelTime = event.timeStamp;
+                wheelDelta += delta;
+                if (!wheelHandled && Math.abs(wheelDelta) >= 8) {
+                    wheelHandled = true;
+                    switchByDelta(wheelDelta);
                 }
             },
             { passive: false }
@@ -349,7 +349,7 @@
             "touchmove",
             function (event) {
                 if (menuIsOpen() || needsNativeScroll()) return;
-                if (locked) {
+                if (destination !== null) {
                     event.preventDefault();
                     return;
                 }
@@ -374,7 +374,7 @@
         window.addEventListener(
             "touchend",
             function (event) {
-                if (menuIsOpen() || locked || needsNativeScroll()) return;
+                if (menuIsOpen() || needsNativeScroll()) return;
 
                 const touch = event.changedTouches[0];
                 if (!touch) return;

@@ -921,24 +921,16 @@ h2 {
     }
 }
 
-/* Firm landing page: let content set the pace below the hero. */
-html:has(.firm-section) {
-    scroll-snap-type: none;
-}
-
 .firm-section {
-    --section-space: clamp(40px, 6vw, 88px);
+    --section-space: clamp(24px, 4dvh, 48px);
     --content-gap: clamp(24px, 3vw, 40px);
     --grid-gap: clamp(16px, 2vw, 28px);
     --muted: #606060;
-    display: block;
-    min-height: 0;
     padding: 0;
 }
 
 .firm-section > .wrap {
     padding-block: var(--section-space);
-    border-top: 1px solid var(--line);
 }
 
 .firm-section h2 {
@@ -1052,28 +1044,114 @@ html:has(.firm-section) {
 }
 
 @media (min-width: 960px) {
-    .firm-section .about-grid,
-    .firm-section#trust .wrap,
-    .firm-section.site-footer .wrap {
+    /* Share a heading baseline and distribute space within the section. */
+    .firm-section {
+        --section-space: clamp(32px, 8dvh, 100px);
+        --content-gap: clamp(24px, 5dvh, 64px);
+    }
+
+    .firm-section > .wrap {
+        min-height: min(calc(100dvh - var(--header-h)), 960px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .firm-section h2 {
+        font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+    }
+
+    .firm-section :is(.project-card, .pillar-grid, .card-grid, .contact-grid, .about-copy) {
+        flex: 1;
+    }
+
+    .firm-section .pillar-grid {
+        align-content: center;
+    }
+
+    .pillar-grid .card {
+        padding-block: clamp(24px, 4dvh, 52px);
+        row-gap: clamp(16px, 3dvh, 36px);
+    }
+
+    .pillar-list li + li {
+        margin-top: clamp(6px, 1.4dvh, 18px);
+    }
+
+    .firm-section .about-copy {
         display: grid;
-        grid-template-columns: 2fr 3fr;
-        gap: var(--content-gap);
-        align-items: start;
+        grid-template-columns: 1fr 1fr;
+        align-content: center;
+        column-gap: var(--content-gap);
+        font-size: 1.125rem;
     }
 
-    .firm-section .card-grid,
-    .firm-section .contact-grid {
-        margin-top: 0;
+    .about-copy p {
+        font-size: clamp(1.125rem, 1.6vw, 1.375rem);
     }
 
-    .firm-section .card-grid .card {
-        padding: 0;
+    .about-copy .fact-list {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        margin: 0;
+    }
+
+    .fact-list li {
+        padding-block: clamp(12px, 2.4dvh, 28px);
+    }
+
+    .firm-section .project-card {
+        padding: clamp(40px, 6vw, 88px);
+    }
+
+    .project-card h3 {
+        font-size: clamp(2rem, 3vw, 3rem);
+        margin-bottom: 16px;
+    }
+
+    .project-card p:last-child {
+        font-size: 1.2rem;
+        max-width: 52ch;
+    }
+
+    .project-card .btn {
+        min-height: 52px;
+        padding-inline: 28px;
+    }
+
+    .firm-section .card-grid .card,
+    .firm-section .contact-card {
+        align-content: center;
+        gap: 12px 20px;
+    }
+
+    .firm-section .card-grid h3,
+    .firm-section .contact-card strong {
+        font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+    }
+
+    .firm-section .card-grid p {
+        max-width: 42ch;
+        font-size: 1.125rem;
     }
 
     .firm-section .footer-inner {
-        grid-column: 1 / -1;
         grid-template-columns: repeat(4, auto);
         justify-content: space-between;
-        margin-top: 0;
+    }
+}
+
+@media (min-width: 960px) and (max-width: 1099px) {
+    #services.firm-section {
+        --section-space: 24px;
+        --content-gap: 24px;
+    }
+
+    .pillar-grid .card {
+        padding-block: 20px;
+        row-gap: 12px;
+    }
+
+    .pillar-list li + li {
+        margin-top: 4px;
     }
 }
