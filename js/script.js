@@ -1,15 +1,67 @@
 (function () {
-    const isPortfolio = !!document.getElementById("portfolioName");
     const year = document.getElementById("footerYear");
     if (year) year.textContent = String(new Date().getFullYear());
 
     initNav();
-    if (!isPortfolio) initHeroTyping();
     initSectionScroll();
     initFooterMark();
+    playBrandIntro();
 
-    const wordmark = document.getElementById("heroType");
-    if (wordmark) {
+    async function playBrandIntro() {
+        const intro = document.querySelector(".brand-intro");
+        if (!intro || prefersReducedMotion() || location.hash || window.scrollY) return;
+
+        const hero = intro.parentElement;
+        const logo = document.querySelector(".header-brand");
+        const name = intro.querySelector(".intro-name");
+        const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+        const controller = new AbortController();
+        function finish() {
+            controller.abort();
+            intro.hidden = true;
+            logo.classList.remove("receiving-brand");
+            hero.classList.remove("introducing");
+        }
+
+        // A navigation or resize should never leave the header waiting for the intro.
+        for (const event of ["scroll", "resize", "keydown", "pointerdown"]) {
+            window.addEventListener(event, finish, { signal: controller.signal, passive: true });
+        }
+        try {
+            hero.classList.add("introducing");
+            logo.classList.add("receiving-brand");
+            name.textContent = "";
+            intro.hidden = false;
+            await wait(210);
+            for (const letter of "appdev.in<<<works") {
+                if (controller.signal.aborted) return;
+                name.textContent = letter === "<" ? name.textContent.slice(0, -1) : name.textContent + letter;
+                await wait(letter === "n" ? 320 : 68);
+            }
+            await wait(320);
+            if (controller.signal.aborted) return;
+            const from = intro.getBoundingClientRect();
+            const to = logo.getBoundingClientRect();
+            const end = logo.querySelector(".header-brand-text").getBoundingClientRect();
+            const scale = (end.right - to.left) / from.width;
+            intro.classList.add("landing");
+            const landing = intro.animate([
+                { transform: "none" },
+                { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})` }
+            ], { duration: 580, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards" });
+            await wait(320);
+            hero.classList.remove("introducing");
+            await landing.finished;
+        } finally {
+            finish();
+        }
+    }
+
+    if (document.getElementById("heroType")) {
+        document.querySelectorAll("#heroType, .header-brand-text").forEach(initWordmark);
+    }
+
+    function initWordmark(wordmark) {
         function lightWordmark(event) {
             const bounds = wordmark.getBoundingClientRect();
             wordmark.style.setProperty("--light-x", event.clientX - bounds.left + "px");
@@ -102,97 +154,6 @@
                 setMenuOpen(false);
             }
         });
-    }
-
-    function initHeroTyping() {
-        const target = document.getElementById("heroType");
-        const abTarget = document.getElementById("heroAb");
-        const hero = document.getElementById("top");
-        if (!target || !abTarget || !hero) return;
-
-        const firstPhrase = " appdev.in";
-        const removePhrase = ".in";
-        const lastPhrase = "works";
-        const typeMs = 90;
-        const backspaceMs = 70;
-        const pauseMs = 420;
-        const fadeMs = 450;
-        const splashMs = 720;
-        const cycleMs = 60000;
-        let timer = 0;
-
-        function wait(ms) {
-            return new Promise(function (resolve) {
-                timer = window.setTimeout(resolve, ms);
-            });
-        }
-
-        function setHeroChromeVisible(visible) {
-            hero.classList.toggle("is-typing", !visible);
-        }
-
-        function clearSplash() {
-            hero.classList.remove("is-splashed");
-        }
-
-        function showSplashBrand() {
-            hero.classList.add("is-splashed");
-        }
-
-        function resetTypedText() {
-            abTarget.textContent = "";
-            target.textContent = "";
-        }
-
-        async function typeInto(element, value) {
-            for (let i = 0; i < value.length; i += 1) {
-                element.textContent += value.charAt(i);
-                await wait(typeMs);
-            }
-        }
-
-        async function backspaceOnce() {
-            target.textContent = target.textContent.slice(0, -1);
-            await wait(backspaceMs);
-        }
-
-        async function backspaceText(value) {
-            for (let i = 0; i < value.length; i += 1) {
-                await backspaceOnce();
-            }
-        }
-
-        async function playCycle() {
-            const started = Date.now();
-            setHeroChromeVisible(false);
-            clearSplash();
-            await wait(fadeMs);
-            resetTypedText();
-            await typeInto(abTarget, "ab");
-            await typeInto(target, firstPhrase);
-            await wait(pauseMs);
-            await backspaceText(removePhrase);
-            await wait(pauseMs);
-            await typeInto(target, lastPhrase);
-            showSplashBrand();
-            await wait(splashMs);
-            setHeroChromeVisible(true);
-            await wait(fadeMs);
-
-            const remaining = cycleMs - (Date.now() - started);
-            timer = window.setTimeout(playCycle, Math.max(remaining, 0));
-        }
-
-        if (prefersReducedMotion()) {
-            abTarget.textContent = "ab";
-            target.textContent = " appdevworks";
-            showSplashBrand();
-            setHeroChromeVisible(true);
-            return;
-        }
-
-        resetTypedText();
-        playCycle();
     }
 
     function scrollToSection(target) {

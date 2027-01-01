@@ -16,7 +16,7 @@ function publish(path, title, description, body, base = "./") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}">
-    <link rel="stylesheet" href="${base}css/theme.css">
+    <link rel="stylesheet" href="${base}css/theme.css">${path === "index.html" ? '\n    <link rel="stylesheet" href="./css/firm.css">' : ""}
 </head>
 <body>
 <div id="app">
@@ -31,7 +31,7 @@ ${content.trim()}
 const firm = read("html/firm.html").replace('id="pillarGrid">', () =>
     'id="pillarGrid">' + renderServicePillars(data("firm/pillars").pillars));
 publish("index.html", "ab appdevworks",
-    "ab appdevworks is an IT consulting and development firm based in Chopda, Maharashtra.", firm);
+    "ab appdevworks is a fully remote IT consulting firm in India building custom software for mobile, desktop and web.", firm);
 
 const profile = data("portfolio/profile");
 const portfolio = read("html/portfolio.html")

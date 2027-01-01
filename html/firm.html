@@ -13,9 +13,9 @@
             <span class="nav-toggle-bar" aria-hidden="true"></span>
         </button>
         <nav class="site-nav" id="siteNav" aria-label="Primary">
-            <a href="#projects">Our projects</a>
             <a href="#services">Services</a>
             <a href="#about">Who we are</a>
+            <a href="#projects">Our projects</a>
             <a href="#trust">Trust</a>
             <a href="#contact">Contact</a>
             <a class="nav-cta" href="#contact">Get in Touch</a>
@@ -25,30 +25,53 @@
 </header>
 
 <main>
-    <section class="hero is-splashed" id="top">
-        <div class="hero-glow" aria-hidden="true"></div>
-
-        <div class="hero-center">
-            <p class="hero-welcome">Welcome</p>
-            <h1 class="brand-wordmark hero-brand" aria-label="ab appdevworks">
-                <span class="hero-brand-line">
-                    <span class="hero-ab">
-                        <svg class="hero-ab-drop" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                            <path fill="#F15A22" d="M32 2c16.569 0 30 13.431 30 30v24c0 3.314-2.686 6-6 6H32c-16.569 0-30-13.431-30-30c0-16.569 13.431-30 30-30z"/>
-                        </svg>
-                        <span class="hero-ab-text" id="heroAb">ab</span>
-                    </span>
-                    <span class="hero-type" id="heroType"> appdevworks</span>
-                </span>
-                <span class="type-cursor" aria-hidden="true"></span>
-            </h1>
-            <p class="hero-tag">LABS · APPS · WEB · AI</p>
+    <section class="hero" id="top">
+        <div class="brand-intro" aria-hidden="true" hidden>
+            <span class="intro-drop">ab</span><span class="intro-name">appdevworks</span>
         </div>
-
-        <a class="scroll-explore" href="#services">
-            <span aria-hidden="true">↓</span>
-            Scroll to Explore
-        </a>
+        <div class="wrap hero-center">
+            <h1 aria-label="We build software.">
+                <span class="headline-row">We build
+                    <svg class="bloom" viewBox="-100 -100 200 200" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="petal" x2="0" y2="1">
+                                <stop stop-color="#ffb240"/><stop offset=".48" stop-color="#ff602a"/><stop offset="1" stop-color="#ff96e4"/>
+                            </linearGradient>
+                            <path id="blade" d="M0 0Q-55-94 0-96Q33-90 0 0Z"/>
+                        </defs>
+                        <g fill="url(#petal)">
+                            <use href="#blade" transform="rotate(0)"/>
+                            <use href="#blade" transform="rotate(30)"/>
+                            <use href="#blade" transform="rotate(60)"/>
+                            <use href="#blade" transform="rotate(90)"/>
+                            <use href="#blade" transform="rotate(120)"/>
+                            <use href="#blade" transform="rotate(150)"/>
+                            <use href="#blade" transform="rotate(180)"/>
+                            <use href="#blade" transform="rotate(210)"/>
+                            <use href="#blade" transform="rotate(240)"/>
+                            <use href="#blade" transform="rotate(270)"/>
+                            <use href="#blade" transform="rotate(300)"/>
+                            <use href="#blade" transform="rotate(330)"/>
+                        </g>
+                    </svg>
+                </span>
+                <span class="headline-row">
+                    <svg class="coil" viewBox="0 0 210 136" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="wire" x2=".2" y2="1">
+                                <stop stop-color="#ffd0fb"/><stop offset=".45" stop-color="#ce83ff"/><stop offset="1" stop-color="#7555ff"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 92C35 5 92-15 65 77S23 91 90 35S111 157 88 116S179-50 148 60S106 126 198 46" fill="none" stroke="url(#wire)" stroke-width="21" stroke-linecap="round"/>
+                    </svg>
+                    <span id="heroType">software</span><span class="full-stop"></span>
+                </span>
+            </h1>
+            <div class="hero-note">
+                <p>IT consulting and custom development for mobile, desktop and web.</p>
+                <a class="btn btn-pill" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
     </section>
 
     <section class="section firm-section" id="services">
@@ -61,16 +84,16 @@
     <section class="section firm-section" id="about">
         <div class="wrap about-grid">
             <div>
-                <h2>A software firm from Chopda, Maharashtra</h2>
+                <h2>We work remotely.</h2>
             </div>
             <div class="about-copy">
-                <p>ab appdevworks is an IT consulting and development firm. We work with clients who need software planned carefully and delivered as a working product.</p>
-                <p>Our base is Chopda, Maharashtra, India. We work remotely, so clients can collaborate with us from anywhere.</p>
+                <p>At ab appdevworks, we help clients plan, build and launch custom software.</p>
+                <p>We work entirely online, without a physical office. We meet with you remotely to discuss requirements, review progress and plan the next release.</p>
                 <ul class="fact-list">
                     <li>Firm: ab appdevworks</li>
-                    <li>Location: Chopda, Maharashtra, India</li>
+                    <li>Platforms: mobile, desktop and web</li>
                     <li>Focus: consulting and software development</li>
-                    <li>Work mode: remote collaboration</li>
+                    <li>Collaboration: fully remote</li>
                 </ul>
             </div>
         </div>
@@ -81,12 +104,17 @@
             <h2>Selected work</h2>
             <article class="project-card">
                 <div>
-                    <span class="card-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M11 18h2"></path></svg>
-                    </span>
                     <p class="project-meta">Android · Published by ab appdevworks</p>
                     <h3>Opacity Social</h3>
                     <p>Project management and team collaboration for small teams, with projects, chats, invites, and Kanban boards.</p>
+                </div>
+                <div class="project-art" aria-hidden="true">
+                    <div class="board">
+                        <strong>Opacity Social</strong>
+                        <span>To do</span><span>In progress</span><span>Done</span>
+                        <i>Plan release</i><i>Design screens</i><i>Set up team</i>
+                        <i>Review feedback</i><i>Build app</i>
+                    </div>
                 </div>
                 <a class="btn btn-pill" href="https://play.google.com/store/apps/details?id=com.opacity.india&hl=en" target="_blank" rel="noopener">View on Play Store</a>
             </article>
@@ -156,13 +184,13 @@
                     </mask>
                     <text id="footerTitle" x="4" y="130" textLength="1192" lengthAdjust="spacingAndGlyphs">ab appdevworks</text>
                 </defs>
-                <use href="#footerTitle" fill="#e8e7e6"/>
+                <use href="#footerTitle" fill="#424341"/>
                 <use class="footer-color" href="#footerTitle" fill="url(#footerColors)" mask="url(#footerSpot)"/>
             </svg>
             <div class="footer-directory">
                 <div class="footer-details">
                     <p class="brand-wordmark">ab appdevworks</p>
-                    <p>Chopda, Maharashtra, India</p>
+                    <p>Working remotely from India</p>
                     <p>&copy; <span id="footerYear">2027</span> ab appdevworks</p>
                 </div>
                 <nav class="footer-social" aria-label="Social media">
