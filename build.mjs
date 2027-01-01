@@ -1,10 +1,19 @@
-// Run node build.mjs after editing html/ or assets/ JSON. Deploy the generated pages.
+// Run node build.mjs after editing templates, CSS, JS or JSON. Deploy the generated pages.
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const data = path => JSON.parse(read("assets/" + path + ".json"));
 
+function versioned(file) {
+    const version = createHash("sha256").update(read(file)).digest("hex").slice(0, 12);
+    return "./" + file + "?v=" + version;
+}
+
 function publish(path, title, description, body, base = "./") {
+    const firmPage = path === "index.html";
+    const styles = firmPage ? ["css/theme.css", "css/firm.css"].map(versioned) : [base + "css/portfolio.css"];
+    const script = firmPage ? versioned("js/script.js") : base + "js/portfolio.js";
     const content = body.replaceAll('href="/portfolio"', 'href="#top"')
         .replaceAll('href="/"', 'href="' + base + 'index.html"')
         .replaceAll('src="/assets/', 'src="' + base + 'assets/');
@@ -16,13 +25,13 @@ function publish(path, title, description, body, base = "./") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}">
-    <link rel="stylesheet" href="${base}css/${path === "index.html" ? "theme" : "portfolio"}.css">${path === "index.html" ? '\n    <link rel="stylesheet" href="./css/firm.css">' : ""}
+    ${styles.map(url => `<link rel="stylesheet" href="${url}">`).join("\n    ")}
 </head>
 <body>
 <div id="app">
 ${content.trim()}
 </div>
-<script src="${base}js/${path === "index.html" ? "script" : "portfolio"}.js"></script>
+<script src="${script}"></script>
 </body>
 </html>
 `);

@@ -2,6 +2,26 @@
     const year = document.getElementById("footerYear");
     if (year) year.textContent = String(new Date().getFullYear());
 
+    const pillarDialog = document.getElementById("pillarDialog");
+    if (pillarDialog && typeof pillarDialog.showModal === "function") {
+        const details = pillarDialog.querySelector(".pillar-details");
+        document.querySelectorAll("#pillarGrid .card").forEach(card => {
+            const trigger = document.createElement("button");
+            trigger.className = "pillar-open";
+            trigger.setAttribute("aria-haspopup", "dialog");
+            trigger.setAttribute("aria-label", card.querySelector("h3").textContent + " details");
+            trigger.addEventListener("click", () => {
+                const content = card.querySelectorAll(".card-head, .pillar-list, .soon-pill");
+                details.replaceChildren(...Array.from(content, item => item.cloneNode(true)));
+                details.querySelector("h3").id = "pillarTitle";
+                pillarDialog.style.setProperty("--ink", getComputedStyle(card).getPropertyValue("--ink"));
+                pillarDialog.showModal();
+                pillarDialog.scrollTop = 0;
+            });
+            card.append(trigger);
+        });
+    }
+
     initNav();
     initSectionScroll();
     initFooterMark();
@@ -296,9 +316,9 @@
         revealSection(sections[0]);
         setActiveSection(sections[0]);
 
-        function menuIsOpen() {
+        function overlayIsOpen() {
             const nav = document.getElementById("siteNav");
-            return !!(nav && nav.classList.contains("is-open"));
+            return pillarDialog?.open || nav?.classList.contains("is-open");
         }
 
         // Native scroll snapping lets users read sections taller than the viewport.
@@ -323,7 +343,7 @@
         window.addEventListener(
             "wheel",
             function (event) {
-                if (event.ctrlKey || menuIsOpen() || needsNativeScroll()) return;
+                if (event.ctrlKey || overlayIsOpen() || needsNativeScroll()) return;
                 if (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
 
                 // Even tiny native trackpad deltas can cancel a smooth scroll.
@@ -360,7 +380,7 @@
         window.addEventListener(
             "touchmove",
             function (event) {
-                if (menuIsOpen() || needsNativeScroll()) return;
+                if (overlayIsOpen() || needsNativeScroll()) return;
                 if (destination !== null) {
                     event.preventDefault();
                     return;
@@ -386,7 +406,7 @@
         window.addEventListener(
             "touchend",
             function (event) {
-                if (menuIsOpen() || needsNativeScroll()) return;
+                if (overlayIsOpen() || needsNativeScroll()) return;
 
                 const touch = event.changedTouches[0];
                 if (!touch) return;
