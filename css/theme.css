@@ -920,3 +920,160 @@ h2 {
         margin: 0;
     }
 }
+
+/* Firm landing page: let content set the pace below the hero. */
+html:has(.firm-section) {
+    scroll-snap-type: none;
+}
+
+.firm-section {
+    --section-space: clamp(40px, 6vw, 88px);
+    --content-gap: clamp(24px, 3vw, 40px);
+    --grid-gap: clamp(16px, 2vw, 28px);
+    --muted: #606060;
+    display: block;
+    min-height: 0;
+    padding: 0;
+}
+
+.firm-section > .wrap {
+    padding-block: var(--section-space);
+    border-top: 1px solid var(--line);
+}
+
+.firm-section h2 {
+    text-wrap: balance;
+    line-height: 1.18;
+}
+
+.firm-section h3 {
+    text-wrap: balance;
+}
+
+.firm-section a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.pillar-grid .card {
+    border-radius: 16px;
+    row-gap: 16px;
+}
+
+.pillar-grid .card-head {
+    align-items: flex-start;
+}
+
+.pillar-grid .card-head-copy h3 {
+    margin-bottom: 4px;
+}
+
+.pillar-grid .card-head-copy p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.pillar-list li + li {
+    margin-top: 6px;
+}
+
+.pillar-list li::marker {
+    color: var(--accent);
+}
+
+.pillar-grid .soon-pill {
+    color: #a12626;
+}
+
+.firm-section .project-card {
+    padding: clamp(20px, 4vw, 56px);
+    border-radius: 16px;
+}
+
+.project-card h3 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.project-card p.project-meta {
+    color: #ae2b2b;
+    font-size: 0.9rem;
+}
+
+.project-card p:last-child {
+    max-width: 62ch;
+}
+
+.firm-section .card-grid .card,
+.firm-section .contact-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    gap: 4px 16px;
+    background: transparent;
+    border-radius: 0;
+    padding: 16px 0;
+}
+
+.firm-section :is(.card-grid, .contact-grid) .card-icon {
+    grid-row: span 2;
+    background: var(--surface);
+    margin: 0;
+}
+
+.firm-section .card-grid h3 {
+    margin: 0;
+}
+
+.firm-section .contact-grid {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+}
+
+.firm-section .contact-card {
+    border-top: 1px solid var(--line);
+}
+
+.firm-section a.contact-card:is(:hover, :focus-visible) strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.firm-section .footer-inner {
+    font-size: 0.9rem;
+    padding-top: 24px;
+}
+
+@media (min-width: 641px) {
+    .firm-section .contact-grid,
+    .firm-section .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--grid-gap);
+    }
+}
+
+@media (min-width: 960px) {
+    .firm-section .about-grid,
+    .firm-section#trust .wrap,
+    .firm-section.site-footer .wrap {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: var(--content-gap);
+        align-items: start;
+    }
+
+    .firm-section .card-grid,
+    .firm-section .contact-grid {
+        margin-top: 0;
+    }
+
+    .firm-section .card-grid .card {
+        padding: 0;
+    }
+
+    .firm-section .footer-inner {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+        margin-top: 0;
+    }
+}
