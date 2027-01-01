@@ -108,16 +108,18 @@
 
     function initHeroTyping() {
         const target = document.getElementById("heroType");
+        const abTarget = document.getElementById("heroAb");
         const hero = document.getElementById("top");
-        if (!target || !hero) return;
+        if (!target || !abTarget || !hero) return;
 
-        const firstPhrase = "<ab appdev>";
-        const lastPhrase = "works>";
-        const finalText = "<ab appdevworks>";
+        const firstPhrase = " appdev.in";
+        const removePhrase = ".in";
+        const lastPhrase = "works";
         const typeMs = 90;
         const backspaceMs = 70;
         const pauseMs = 420;
         const fadeMs = 450;
+        const splashMs = 720;
         const cycleMs = 60000;
         let timer = 0;
 
@@ -127,36 +129,55 @@
             });
         }
 
-        function setText(value) {
-            target.textContent = value;
-        }
-
         function setHeroChromeVisible(visible) {
             hero.classList.toggle("is-typing", !visible);
         }
 
-        async function typeText(value) {
+        function clearSplash() {
+            hero.classList.remove("is-splashed");
+        }
+
+        function showSplashBrand() {
+            hero.classList.add("is-splashed");
+        }
+
+        function resetTypedText() {
+            abTarget.textContent = "";
+            target.textContent = "";
+        }
+
+        async function typeInto(element, value) {
             for (let i = 0; i < value.length; i += 1) {
-                setText(target.textContent + value.charAt(i));
+                element.textContent += value.charAt(i);
                 await wait(typeMs);
             }
         }
 
         async function backspaceOnce() {
-            setText(target.textContent.slice(0, -1));
+            target.textContent = target.textContent.slice(0, -1);
             await wait(backspaceMs);
+        }
+
+        async function backspaceText(value) {
+            for (let i = 0; i < value.length; i += 1) {
+                await backspaceOnce();
+            }
         }
 
         async function playCycle() {
             const started = Date.now();
             setHeroChromeVisible(false);
+            clearSplash();
             await wait(fadeMs);
-            setText("");
-            await typeText(firstPhrase);
+            resetTypedText();
+            await typeInto(abTarget, "ab");
+            await typeInto(target, firstPhrase);
             await wait(pauseMs);
-            await backspaceOnce();
+            await backspaceText(removePhrase);
             await wait(pauseMs);
-            await typeText(lastPhrase);
+            await typeInto(target, lastPhrase);
+            showSplashBrand();
+            await wait(splashMs);
             setHeroChromeVisible(true);
             await wait(fadeMs);
 
@@ -165,7 +186,9 @@
         }
 
         if (prefersReducedMotion()) {
-            setText(finalText);
+            abTarget.textContent = "ab";
+            target.textContent = " appdevworks";
+            showSplashBrand();
             setHeroChromeVisible(true);
             return;
         }
@@ -315,6 +338,14 @@
             return !!(nav && nav.classList.contains("is-open"));
         }
 
+        // Native scroll snapping lets users read sections taller than the viewport.
+        function needsNativeScroll() {
+            const available = window.innerHeight - headerOffset();
+            return sections.some(function (section) {
+                return section.classList.contains("section") && section.offsetHeight > available + 1;
+            });
+        }
+
         function switchByDelta(deltaY) {
             const index = getActiveIndex();
             const nextIndex = deltaY > 0 ? index + 1 : index - 1;
@@ -331,7 +362,7 @@
         window.addEventListener(
             "wheel",
             function (event) {
-                if (menuIsOpen()) return;
+                if (menuIsOpen() || needsNativeScroll()) return;
                 if (Math.abs(event.deltaY) < 8) return;
                 if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
 
@@ -364,7 +395,7 @@
         window.addEventListener(
             "touchmove",
             function (event) {
-                if (menuIsOpen()) return;
+                if (menuIsOpen() || needsNativeScroll()) return;
                 if (locked) {
                     event.preventDefault();
                     return;
@@ -390,7 +421,7 @@
         window.addEventListener(
             "touchend",
             function (event) {
-                if (menuIsOpen() || locked) return;
+                if (menuIsOpen() || locked || needsNativeScroll()) return;
 
                 const touch = event.changedTouches[0];
                 if (!touch) return;
