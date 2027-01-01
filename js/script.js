@@ -179,7 +179,7 @@
     function scrollToSection(target) {
         if (!target) return;
         target.scrollIntoView({
-            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            behavior: prefersReducedMotion() || matchMedia("(pointer: coarse)").matches ? "auto" : "smooth",
             block: "start"
         });
     }
@@ -195,7 +195,7 @@
 
         if (!sections.length) return;
 
-        if (!reduced) {
+        if (!reduced && !matchMedia("(pointer: coarse)").matches) {
             document.documentElement.classList.add("js-reveal");
         }
 
@@ -227,8 +227,6 @@
                     entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             revealSection(entry.target);
-                        } else if (!entry.target.classList.contains("hero")) {
-                            entry.target.classList.remove("is-visible");
                         }
                     });
                 },
@@ -277,91 +275,24 @@
             });
         });
 
-        function headerOffset() {
-            return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 84;
-        }
-
-        let destination = null;
-        let direction = 0;
-        let unlockTimer;
-
-        function getActiveIndex() {
-            if (destination !== null) return destination;
-            const top = window.scrollY + headerOffset();
-            return sections.reduce(function (nearest, section, index) {
-                return Math.abs(section.offsetTop - top) < Math.abs(sections[nearest].offsetTop - top)
-                    ? index : nearest;
-            }, 0);
-        }
-
         function goToSection(index) {
             const section = sections[index];
             if (!section) return;
-
-            direction = Math.sign(index - getActiveIndex());
-            destination = index;
-            window.clearTimeout(unlockTimer);
             revealSection(section);
             setActiveSection(section);
             scrollToSection(section);
-
-            if (section.id && history.replaceState) {
-                history.replaceState(null, "", "#" + section.id);
-            }
-
-            unlockTimer = window.setTimeout(function () {
-                destination = null;
-            }, reduced ? 80 : 760);
+            history.replaceState(null, "", "#" + section.id);
         }
 
         revealSection(sections[0]);
         setActiveSection(sections[0]);
 
-        function overlayIsOpen() {
-            const nav = document.getElementById("siteNav");
-            return pillarDialog?.open || nav?.classList.contains("is-open");
+        const hero = document.getElementById("top");
+        if (hero) {
+            const motionWatch = new IntersectionObserver(function (entries) {
+                hero.classList.toggle("is-offscreen", !entries[0].isIntersecting);
+            }, { threshold: 0.08 });
+            motionWatch.observe(hero);
         }
-
-        // Native scroll snapping lets users read sections taller than the viewport.
-        function needsNativeScroll() {
-            const available = window.innerHeight - headerOffset();
-            return sections.some(function (section) {
-                return section.classList.contains("section") && section.offsetHeight > available + 1;
-            });
-        }
-
-        function switchByDelta(deltaY) {
-            const step = Math.sign(deltaY);
-            // Ignore momentum, but let a reversal return to the section we left.
-            if (destination !== null && step === direction) return;
-            goToSection(getActiveIndex() + step);
-        }
-
-        let wheelDelta = 0;
-        let lastWheelTime = -Infinity;
-        let wheelHandled = false;
-
-        window.addEventListener(
-            "wheel",
-            function (event) {
-                if (event.ctrlKey || overlayIsOpen() || needsNativeScroll()) return;
-                if (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-
-                // Even tiny native trackpad deltas can cancel a smooth scroll.
-                event.preventDefault();
-                const delta = event.deltaY * (event.deltaMode === 0 ? 1 : 16);
-                if (event.timeStamp - lastWheelTime > 140 || delta * wheelDelta < 0) {
-                    wheelDelta = 0;
-                    wheelHandled = false;
-                }
-                lastWheelTime = event.timeStamp;
-                wheelDelta += delta;
-                if (!wheelHandled && Math.abs(wheelDelta) >= 8) {
-                    wheelHandled = true;
-                    switchByDelta(wheelDelta);
-                }
-            },
-            { passive: false }
-        );
     }
 })();

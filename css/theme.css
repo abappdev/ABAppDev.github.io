@@ -18,7 +18,24 @@
 
 html {
     scroll-behavior: auto;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
+}
+
+@media (pointer: fine) {
+    html {
+        scroll-snap-type: y mandatory;
+    }
+}
+
+@media (pointer: coarse) {
+    html {
+        scroll-snap-type: none;
+    }
+
+    .hero,
+    .section {
+        scroll-snap-stop: normal;
+    }
 }
 
 html,
@@ -33,6 +50,9 @@ body {
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
+    touch-action: pan-y;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
 }
 
 a {
@@ -164,8 +184,8 @@ a {
 
 .hero {
     position: relative;
-    height: calc(100dvh - var(--header-h));
-    min-height: calc(100dvh - var(--header-h));
+    height: calc(100svh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -375,7 +395,7 @@ html.js-reveal .hero.is-visible.is-typing .scroll-explore {
 }
 
 .section {
-    min-height: calc(100dvh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
     --grid-gap: clamp(14px, 1.6vw, 22px);
     --content-gap: clamp(22px, 3vw, 40px);
     padding: clamp(32px, 6dvh, 72px) 0;
@@ -403,21 +423,19 @@ html.js-reveal .hero-center,
 html.js-reveal .section > .wrap,
 html.js-reveal .page {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition: opacity 0.35s ease;
 }
 
 html.js-reveal .scroll-explore {
     opacity: 0;
-    transform: translateX(-50%) translateY(28px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateX(-50%);
+    transition: opacity 0.35s ease;
 }
 
 html.js-reveal .hero.is-visible .hero-center,
 html.js-reveal .section.is-visible > .wrap,
 html.js-reveal .page.is-visible {
     opacity: 1;
-    transform: none;
 }
 
 html.js-reveal .hero.is-visible .scroll-explore {
@@ -436,7 +454,6 @@ html.js-reveal .hero.is-visible .scroll-explore {
     html.js-reveal .section > .wrap,
     html.js-reveal .page {
         opacity: 1;
-        transform: none;
         transition: none;
     }
 
@@ -727,8 +744,8 @@ h2 {
     }
 
     .hero {
-        height: calc(100dvh - var(--header-h));
-        min-height: calc(100dvh - var(--header-h));
+        height: calc(100svh - var(--header-h));
+        min-height: calc(100svh - var(--header-h));
         padding: 40px 0 88px;
     }
 
@@ -1042,7 +1059,7 @@ h2 {
     }
 
     .firm-section > .wrap {
-        min-height: min(calc(100dvh - var(--header-h)), 960px);
+        min-height: min(calc(100svh - var(--header-h)), 960px);
         display: flex;
         flex-direction: column;
     }
@@ -1143,7 +1160,7 @@ h2 {
 .firm-section.site-footer > .wrap {
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
     padding: 0;
 }
 

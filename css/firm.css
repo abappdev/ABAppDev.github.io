@@ -228,7 +228,8 @@ h1, h2, h3 {
 @media (max-width: 720px) {
     .hero-note { flex-direction: column; align-items: flex-start; text-align: left; margin-top: 12dvh; }
     .hero-note p { max-width: 28ch; font-size: 1.125rem; }
-    .hero h1 { font-size: 16.6vw; line-height: 1.12; }
+    .hero h1 { font-size: min(16.6vw, 11.5svh); line-height: 1.12; }
+    .hero { min-height: calc(100svh - var(--header-h)); display: grid; align-content: center; }
     .hero-note .btn { min-height: 48px; font-size: 1rem; }
     .firm-section .project-card { grid-template-columns: 1fr; grid-template-rows: auto; gap: 20px; }
     .project-art { grid-column: 1; grid-row: 1; min-height: 0; aspect-ratio: 1.65; }
@@ -452,4 +453,48 @@ html:has(#pillarDialog[open]) { overflow: hidden; }
     #trust .card-grid h3 { font-size: 1.2rem; }
     #trust .card-icon { width: 40px; }
     #trust .card-grid p { font-size: .93rem; line-height: 1.45; }
+}
+
+@media (max-width:720px) {
+    :root { --header-h: 68px; }
+    .hero-note { margin-top: clamp(40px, 9svh, 80px); }
+    .hero-note p { text-wrap: balance; }
+    .hero-center { padding-block: 20px; }
+    .firm-section.site-footer .footer-invite { padding-block: 22px; }
+    .firm-section.site-footer > .wrap { min-height: calc(100svh - var(--header-h)); }
+    .footer-base { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+}
+.hero.is-offscreen .bloom,
+.hero.is-offscreen .coil,
+.hero.is-offscreen .full-stop,
+html.is-scrolling .bloom,
+html.is-scrolling .coil,
+html.is-scrolling .full-stop {
+    animation-play-state: paused;
+}
+
+@media (pointer: coarse) {
+    .site-header {
+        backdrop-filter: none;
+        background: rgb(16 18 17);
+    }
+}
+@media (max-width:720px) and (max-height:680px) {
+    .firm-section { --section-space: 18px; --content-gap: 16px; }
+    .firm-section h2 { font-size: 1.85rem; }
+    #pillarGrid .card:has(.pillar-open) { min-height: 0; gap: 6px; }
+    #pillarGrid .card-head { gap: 7px; }
+    #trust .card-grid { gap: 16px; }
+    #trust .card-grid p { font-size: .875rem; line-height: 1.35; }
+    #trust .card-grid h3 { font-size: 1.08rem; }
+    #about .fact-list li { padding-block: 8px; }
+    .footer-directory { margin-top: 14px; gap: 12px; }
+    .footer-base { padding-block: 12px 20px; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+    :root { --header-h: 56px; }
+    .hero-center { padding-block: 10px; }
+    .hero h1 { font-size: 23svh; }
+    .hero-note { flex-direction: row; align-items: center; margin-top: 18px; }
+    .hero-note p { font-size: 1rem; }
 }

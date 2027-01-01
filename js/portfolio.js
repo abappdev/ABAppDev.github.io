@@ -16,32 +16,28 @@ measureHeader();
 new ResizeObserver(measureHeader).observe(masthead);
 
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-const items = document.querySelectorAll(
-    ".portrait svg, .intro, .bio, h2, .statement, .about-description, .portfolio-stats article, " +
-    ".portfolio-skill-row, .portfolio-work-card, .journey-list li, .footer-invite, .footer-mark, .footer-directory"
-);
+const coarse = matchMedia("(pointer: coarse)");
+const items = document.querySelectorAll("main > section:not([hidden]), footer");
 
-// Animate only on entry. Long sections retain native scrolling in either direction.
-const reveals = new IntersectionObserver(entries => {
-    if (!motion.matches) return;
-    const entering = entries.filter(entry => entry.isIntersecting);
-    const fromBelow = entering[0]?.boundingClientRect.top > innerHeight / 2;
-    if (!fromBelow && scrollY > 0) entering.reverse();
-    entering.forEach(({ target, boundingClientRect }, index) => {
-        const offset = boundingClientRect.top < 0 ? -26 : 26;
-        target.animate([
-            { opacity: 0, transform: 'translateY(' + offset + 'px)' },
-            { opacity: 1, transform: 'translateY(0)' }
-        ], {
-            duration: 540,
-            delay: Math.min(index, 4) * 60,
-            easing: "cubic-bezier(.2,.75,.25,1)",
-            fill: "backwards"
+// Desktop can fade a section in. Touch keeps sections fully painted so iPhone Chrome stays smooth.
+if (motion.matches && !coarse.matches) {
+    const reveals = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+            if (target.dataset.revealed) return;
+            target.dataset.revealed = "true";
+            target.animate([
+                { opacity: 0.35 },
+                { opacity: 1 }
+            ], {
+                duration: 320,
+                easing: "cubic-bezier(.2,.75,.25,1)",
+                fill: "backwards"
+            });
         });
-    });
-}, { rootMargin: "-4% 0px", threshold: 0 });
+    }, { rootMargin: "-6% 0px", threshold: 0.12 });
 
-items.forEach(item => reveals.observe(item));
+    items.forEach(item => reveals.observe(item));
+}
 
 // Track across the portrait too, so the highlight passes behind the photo.
 const portrait = document.querySelector(".portrait");
@@ -84,54 +80,3 @@ if (motion.matches && matchMedia("(hover: none)").matches) {
     });
     sweep.observe(footerMark);
 }
-
-// Native snapping can return short gestures to their starting section.
-const stops = [masthead, ...document.querySelectorAll("main > section[id]:not([hidden]), footer")];
-let targetY = null;
-let release;
-function finishStep() {
-    clearTimeout(release);
-    targetY = null;
-}
-window.addEventListener("resize", finishStep);
-window.addEventListener("keydown", finishStep);
-document.addEventListener("click", finishStep);
-
-function nextStop(direction) {
-    const y = targetY ?? window.scrollY;
-    const tops = stops.map(el => el.getBoundingClientRect().top + window.scrollY);
-    let current = tops.length - 1;
-    while (current > 0 && tops[current] > y + 2) current--;
-    const bottom = tops[current + 1] ?? document.documentElement.scrollHeight;
-    // Leave room to read any content that extends beyond one screen.
-    if (direction > 0 && bottom > y + innerHeight + 2) return null;
-    if (direction < 0 && y > tops[current] + 2) return null;
-    const next = tops[current + direction];
-    if (next == null) return null;
-    return direction > 0 ? next : Math.max(next, tops[current] - innerHeight);
-}
-
-function stepTo(top) {
-    targetY = top;
-    window.scrollTo({ top, behavior: motion.matches ? "smooth" : "instant" });
-    clearTimeout(release);
-    release = setTimeout(finishStep, motion.matches ? 700 : 80);
-}
-
-let lastWheel = -Infinity;
-let lastDirection = 0;
-window.addEventListener("wheel", event => {
-    if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    const direction = Math.sign(event.deltaY);
-    const momentum = direction === lastDirection && event.timeStamp - lastWheel < 150;
-    lastWheel = event.timeStamp;
-    lastDirection = direction;
-    if (momentum && targetY !== null) {
-        event.preventDefault();
-        return;
-    }
-    const next = nextStop(direction);
-    if (next === null) return;
-    event.preventDefault();
-    if (!momentum) stepTo(next);
-}, { passive: false });
