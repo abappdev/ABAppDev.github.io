@@ -8,6 +8,22 @@
     initSectionScroll();
     initFooterMark();
 
+    const wordmark = document.getElementById("heroType");
+    if (wordmark) {
+        function lightWordmark(event) {
+            const bounds = wordmark.getBoundingClientRect();
+            wordmark.style.setProperty("--light-x", event.clientX - bounds.left + "px");
+            wordmark.style.setProperty("--light-y", event.clientY - bounds.top + "px");
+            wordmark.classList.add("is-lit");
+        }
+
+        wordmark.addEventListener("pointerenter", lightWordmark);
+        wordmark.addEventListener("pointermove", lightWordmark);
+        wordmark.addEventListener("pointerleave", function () {
+            wordmark.classList.remove("is-lit");
+        });
+    }
+
     function initFooterMark() {
         const mark = document.querySelector(".footer-mark");
         if (!mark) return;

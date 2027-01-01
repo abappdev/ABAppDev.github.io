@@ -213,6 +213,25 @@ a {
     white-space: pre;
 }
 
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    @media (forced-colors: none) {
+        .hero.is-splashed .hero-type {
+            padding-block: 0.18em;
+            background-image:
+                radial-gradient(circle 1.65em at var(--light-x, 50%) var(--light-y, 50%),
+                    transparent 25%, var(--text) 100%),
+                linear-gradient(#ff982f 10%, #f15a22 40%, #e03378 65%, #8055e9 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            transition: color 200ms ease;
+        }
+
+        .hero.is-splashed .hero-type.is-lit {
+            color: transparent;
+        }
+    }
+}
+
 .hero-brand-line {
     display: inline-flex;
     align-items: center;
