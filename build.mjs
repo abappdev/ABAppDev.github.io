@@ -16,13 +16,13 @@ function publish(path, title, description, body, base = "./") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}">
-    <link rel="stylesheet" href="${base}css/theme.css">${path === "index.html" ? '\n    <link rel="stylesheet" href="./css/firm.css">' : ""}
+    <link rel="stylesheet" href="${base}css/${path === "index.html" ? "theme" : "portfolio"}.css">${path === "index.html" ? '\n    <link rel="stylesheet" href="./css/firm.css">' : ""}
 </head>
 <body>
 <div id="app">
 ${content.trim()}
 </div>
-<script src="${base}js/script.js"></script>
+<script src="${base}js/${path === "index.html" ? "script" : "portfolio"}.js"></script>
 </body>
 </html>
 `);
