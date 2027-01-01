@@ -1,6 +1,11 @@
 <header class="site-header">
     <div class="wrap header-inner">
-        <a class="brand-wordmark" href="/">ab appdevworks</a>
+        <a class="header-brand" href="/" aria-label="ab appdevworks">
+            <svg class="ab-drop" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path fill="#F15A22" d="M32 2c16.569 0 30 13.431 30 30v21c0 4.971-4.029 9-9 9H32c-16.569 0-30-13.431-30-30c0-16.569 13.431-30 30-30z"/>
+                <text x="32" y="41" text-anchor="middle" fill="#ffffff" font-family="Comfortaa, sans-serif" font-size="26" font-weight="700">ab</text>
+            </svg>
+        </a>
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
             <span class="nav-toggle-bar" aria-hidden="true"></span>
             <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -24,7 +29,9 @@
 
         <div class="hero-center">
             <p class="hero-welcome">Welcome</p>
-            <h1 class="brand-wordmark hero-brand">ab appdevworks</h1>
+            <h1 class="brand-wordmark hero-brand" aria-label="ab appdevworks">
+                <span class="hero-type" id="heroType"></span><span class="type-cursor" aria-hidden="true"></span>
+            </h1>
             <p class="hero-tag">LABS · APPS · WEB · AI</p>
         </div>
 

@@ -91,6 +91,7 @@
             })
             .catch(function () {});
 
+        initHeroTyping();
         initSectionScroll();
 
         if (window.location.hash) {
@@ -103,6 +104,62 @@
 
     function prefersReducedMotion() {
         return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function initHeroTyping() {
+        const target = document.getElementById("heroType");
+        if (!target) return;
+
+        const firstPhrase = "<ab appdev>";
+        const lastPhrase = "works>";
+        const finalText = "<ab appdevworks>";
+        const typeMs = 90;
+        const backspaceMs = 70;
+        const pauseMs = 420;
+        const cycleMs = 60000;
+        let timer = 0;
+
+        function wait(ms) {
+            return new Promise(function (resolve) {
+                timer = window.setTimeout(resolve, ms);
+            });
+        }
+
+        function setText(value) {
+            target.textContent = value;
+        }
+
+        async function typeText(value) {
+            for (let i = 0; i < value.length; i += 1) {
+                setText(target.textContent + value.charAt(i));
+                await wait(typeMs);
+            }
+        }
+
+        async function backspaceOnce() {
+            setText(target.textContent.slice(0, -1));
+            await wait(backspaceMs);
+        }
+
+        async function playCycle() {
+            const started = Date.now();
+            setText("");
+            await typeText(firstPhrase);
+            await wait(pauseMs);
+            await backspaceOnce();
+            await wait(pauseMs);
+            await typeText(lastPhrase);
+
+            const remaining = cycleMs - (Date.now() - started);
+            timer = window.setTimeout(playCycle, Math.max(remaining, 0));
+        }
+
+        if (prefersReducedMotion()) {
+            setText(finalText);
+            return;
+        }
+
+        playCycle();
     }
 
     function scrollToSection(target) {

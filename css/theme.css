@@ -46,6 +46,18 @@ a {
     letter-spacing: 0.01em;
 }
 
+.header-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.ab-drop {
+    width: 42px;
+    height: 42px;
+    display: block;
+}
+
 .wrap {
     width: min(1180px, calc(100% - 48px));
     margin: 0 auto;
@@ -177,6 +189,33 @@ a {
     font-size: clamp(2.4rem, 7vw, 5.4rem);
     line-height: 0.95;
     letter-spacing: -0.03em;
+    min-height: 0.95em;
+}
+
+.hero-type {
+    white-space: nowrap;
+}
+
+.type-cursor {
+    display: inline-block;
+    width: 0.08em;
+    height: 0.82em;
+    margin-left: 0.06em;
+    background: currentColor;
+    vertical-align: -0.04em;
+    animation: type-cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes type-cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .type-cursor {
+        animation: none;
+    }
 }
 
 .hero-tag {
@@ -546,6 +585,12 @@ h2 {
 
     .hero-center {
         text-align: center;
+        max-width: 100%;
+    }
+
+    .hero-brand {
+        font-size: min(2.4rem, calc((100vw - 56px) / 9.4));
+        white-space: nowrap;
     }
 
     .hero-tag {
